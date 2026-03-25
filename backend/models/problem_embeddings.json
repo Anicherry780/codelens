@@ -1,0 +1,72 @@
+[
+  {
+    "name": "Two Sum",
+    "description": "Find two numbers that add up to target using a hash map for O(n) lookup.",
+    "category": "Hash Map",
+    "code": "def twoSum(nums, target):\n    seen = {}\n    for i, num in enumerate(nums):\n        complement = target - num\n        if complement in seen:\n            return [seen[complement], i]\n        seen[num] = i\n    return []",
+    "embedding": []
+  },
+  {
+    "name": "Binary Search",
+    "description": "Search a sorted array by repeatedly dividing the search interval in half.",
+    "category": "Binary Search",
+    "code": "def binarySearch(arr, target):\n    left, right = 0, len(arr) - 1\n    while left <= right:\n        mid = (left + right) // 2\n        if arr[mid] == target:\n            return mid\n        elif arr[mid] < target:\n            left = mid + 1\n        else:\n            right = mid - 1\n    return -1",
+    "embedding": []
+  },
+  {
+    "name": "Fibonacci (Recursive)",
+    "description": "Compute the nth Fibonacci number using recursion. Classic example of exponential time complexity.",
+    "category": "Dynamic Programming",
+    "code": "def fibonacci(n):\n    if n <= 1:\n        return n\n    return fibonacci(n - 1) + fibonacci(n - 2)",
+    "embedding": []
+  },
+  {
+    "name": "Merge Sort",
+    "description": "Sort by dividing array in half, sorting each half, then merging. O(n log n) guaranteed.",
+    "category": "Divide & Conquer",
+    "code": "def mergeSort(arr):\n    if len(arr) <= 1:\n        return arr\n    mid = len(arr) // 2\n    left = mergeSort(arr[:mid])\n    right = mergeSort(arr[mid:])\n    return merge(left, right)",
+    "embedding": []
+  },
+  {
+    "name": "BFS (Breadth-First Search)",
+    "description": "Traverse a graph or tree level by level using a queue.",
+    "category": "Graph/Tree",
+    "code": "def bfs(graph, start):\n    visited = set()\n    queue = [start]\n    visited.add(start)\n    while queue:\n        node = queue.pop(0)\n        for neighbor in graph[node]:\n            if neighbor not in visited:\n                visited.add(neighbor)\n                queue.append(neighbor)",
+    "embedding": []
+  },
+  {
+    "name": "DFS (Depth-First Search)",
+    "description": "Explore as far as possible along each branch before backtracking.",
+    "category": "Graph/Tree",
+    "code": "def dfs(graph, node, visited=None):\n    if visited is None:\n        visited = set()\n    visited.add(node)\n    for neighbor in graph[node]:\n        if neighbor not in visited:\n            dfs(graph, neighbor, visited)\n    return visited",
+    "embedding": []
+  },
+  {
+    "name": "Quick Sort",
+    "description": "Sort by selecting a pivot and partitioning elements around it.",
+    "category": "Divide & Conquer",
+    "code": "def quickSort(arr):\n    if len(arr) <= 1:\n        return arr\n    pivot = arr[len(arr) // 2]\n    left = [x for x in arr if x < pivot]\n    middle = [x for x in arr if x == pivot]\n    right = [x for x in arr if x > pivot]\n    return quickSort(left) + middle + quickSort(right)",
+    "embedding": []
+  },
+  {
+    "name": "Sliding Window Maximum",
+    "description": "Find the maximum element in each sliding window of size k.",
+    "category": "Sliding Window",
+    "code": "def maxSlidingWindow(nums, k):\n    from collections import deque\n    dq = deque()\n    result = []\n    for i in range(len(nums)):\n        while dq and dq[0] < i - k + 1:\n            dq.popleft()\n        while dq and nums[dq[-1]] < nums[i]:\n            dq.pop()\n        dq.append(i)\n        if i >= k - 1:\n            result.append(nums[dq[0]])\n    return result",
+    "embedding": []
+  },
+  {
+    "name": "Linked List Reversal",
+    "description": "Reverse a singly linked list by reassigning next pointers.",
+    "category": "Linked List",
+    "code": "def reverseList(head):\n    prev = None\n    curr = head\n    while curr:\n        next_node = curr.next\n        curr.next = prev\n        prev = curr\n        curr = next_node\n    return prev",
+    "embedding": []
+  },
+  {
+    "name": "Longest Common Subsequence",
+    "description": "Find the longest subsequence common to two sequences using DP table.",
+    "category": "Dynamic Programming",
+    "code": "def lcs(text1, text2):\n    m, n = len(text1), len(text2)\n    dp = [[0] * (n + 1) for _ in range(m + 1)]\n    for i in range(1, m + 1):\n        for j in range(1, n + 1):\n            if text1[i-1] == text2[j-1]:\n                dp[i][j] = dp[i-1][j-1] + 1\n            else:\n                dp[i][j] = max(dp[i-1][j], dp[i][j-1])\n    return dp[m][n]",
+    "embedding": []
+  }
+]
